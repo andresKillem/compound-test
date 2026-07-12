@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compounding Engineering - The Future of AI Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #06b6d4;
+            --accent: #f472b6;
+            --dark: #0f0f23;
+            --darker: #080816;
+            --light: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --every-orange: #ff6b35;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Animated Background Gradient */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(244, 114, 182, 0.1) 0%, transparent 60%);
+            z-index: 0;
+            animation: bgPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Particle Background */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            25% { transform: translateY(-100px) translateX(50px); opacity: 0.6; }
+            50% { transform: translateY(-50px) translateX(-30px); opacity: 0.4; }
+            75% { transform: translateY(-150px) translateX(20px); opacity: 0.5; }
+        }
+
+        /* Slides Container */
+        .slides-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 10;
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--light);
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #94a3b8;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .highlight-orange {
+            color: var(--every-orange);
+            font-weight: 700;
+        }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            text-align: left;
+            max-width: 900px;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .code-comment { color: #6b7280; }
+        .code-keyword { color: var(--accent); }
+        .code-string { color: var(--success); }
+        .code-function { color: var(--secondary); }
+        .code-variable { color: var(--primary); }
+
+        /* Cycle Diagram */
+        .cycle-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            margin: 2rem auto;
+        }
+
+        .cycle-item {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .cycle-item:hover {
+            transform: scale(1.15);
+        }
+
+        .cycle-plan {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .cycle-work {
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            box-shadow: 0 10px 40px rgba(6, 182, 212, 0.4);
+        }
+
+        .cycle-assess {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4);
+        }
+
+        .cycle-compound {
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            box-shadow: 0 10px 40px rgba(244, 114, 182, 0.4);
+        }
+
+        .cycle-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cycle-arrows {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 280px;
+        }
+
+        /* Stats */
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+
+        /* Progress Bar Animation */
+        .progress-comparison {
+            width: 100%;
+            max-width: 800px;
+            margin: 2rem 0;
+        }
+
+        .progress-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 15px;
+            transition: width 1.5s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .progress-old {
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+            width: 0;
+        }
+
+        .progress-new {
+            background: linear-gradient(90deg, var(--success), #059669);
+            width: 0;
+        }
+
+        /* Quote */
+        .quote {
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--light);
+            position: relative;
+            padding: 2rem 4rem;
+            max-width: 1000px;
+        }
+
+        .quote::before {
+            content: '"';
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.5;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .quote-author {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-top: 1.5rem;
+            font-style: normal;
+        }
+
+        /* List */
+        .feature-list {
+            list-style: none;
+            text-align: left;
+            max-width: 800px;
+        }
+
+        .feature-list li {
+            font-size: 1.3rem;
+            padding: 1rem 0;
+            padding-left: 3rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+            background: rgba(15, 15, 35, 0.9);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* Slide Counter */
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 100;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .slide.active .animate-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .slide.active .animate-delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .slide.active .animate-delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .slide.active .animate-delay-3 { animation-delay: 0.6s; opacity: 0; }
+        .slide.active .animate-delay-4 { animation-delay: 0.8s; opacity: 0; }
+
+        /* Demo Section */
+        .demo-container {
+            display: flex;
+            gap: 2rem;
+            width: 100%;
+            max-width: 1400px;
+            align-items: stretch;
+        }
+
+        .demo-terminal {
+            flex: 1;
+            background: #1a1a2e;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .terminal-header {
+            background: #0f0f1a;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ef4444; }
+        .terminal-dot.yellow { background: #f59e0b; }
+        .terminal-dot.green { background: #10b981; }
+
+        .terminal-body {
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            min-height: 300px;
+        }
+
+        .terminal-prompt {
+            color: var(--success);
+        }
+
+        .terminal-command {
+            color: var(--light);
+        }
+
+        .terminal-output {
+            color: #94a3b8;
+            margin-left: 1rem;
+        }
+
+        /* Exponential Graph */
+        .graph-container {
+            width: 100%;
+            max-width: 900px;
+            height: 400px;
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .graph-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* API Endpoints Visual */
+        .endpoint-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .endpoint-card:hover {
+            background: rgba(139, 92, 246, 0.2);
+            transform: translateX(10px);
+        }
+
+        .method {
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .method.get { background: var(--success); color: #000; }
+        .method.post { background: var(--primary); color: #fff; }
+        .method.delete { background: #ef4444; color: #fff; }
+
+        .endpoint-path {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--light);
+        }
+
+        .endpoint-desc {
+            color: #94a3b8;
+            margin-left: auto;
+            font-size: 0.9rem;
+        }
+
+        /* Logo Animation */
+        .logo-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .logo-ring {
+            position: absolute;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse-ring 3s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.1; }
+            100% { transform: scale(1); opacity: 0.3; }
+        }
+
+        /* Keyboard Shortcuts */
+        .shortcuts {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+            z-index: 100;
+        }
+
+        kbd {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Big Number */
+        .big-number {
+            font-size: 12rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Percentage Circle */
+        .percentage-circle {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .percentage-circle svg {
+            transform: rotate(-90deg);
+        }
+
+        .percentage-circle .bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+        }
+
+        .percentage-circle .progress {
+            fill: none;
+            stroke: url(#circleGrad);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 565;
+            stroke-dashoffset: 565;
+            transition: stroke-dashoffset 1.5s ease-out;
+        }
+
+        .percentage-circle .text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .percentage-circle .value {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--light);
+        }
+
+        .percentage-circle .label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* Agent Grid */
+        .agent-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .agent-card:hover {
+            background: rgba(139, 92, 246, 0.15);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .agent-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .agent-name {
+            font-size: 0.85rem;
+            color: var(--light);
+            font-weight: 600;
+        }
+
+        /* Steps */
+        .step-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .step-card.plan::before { background: var(--primary); }
+        .step-card.work::before { background: var(--secondary); }
+        .step-card.assess::before { background: var(--success); }
+        .step-card.compound::before { background: var(--accent); }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 900;
+            opacity: 0.3;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .step-percent {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        .step-desc {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* Flow Arrow */
+        .flow-arrow {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+            p { font-size: 1.2rem; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: 1fr; }
+            .slide { padding: 30px; }
+        }
+
+        /* Company Logo */
+        .every-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .every-logo svg {
+            width: 30px;
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Gradient -->
+    <div class="bg-gradient"></div>
+
+    <!-- Particles Background -->
+    <div id="particles"></div>
+
+    <!-- SVG Definitions -->
+    <svg width="0" height="0">
+        <defs>
+            <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#8b5cf6"/>
+                <stop offset="100%" style="stop-color:#06b6d4"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Keyboard Shortcuts -->
+    <div class="shortcuts">
+        <kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd>
+    </div>
+
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="current">01</span> / <span id="total">15</span>
+    </div>
+
+    <!-- Slides Container -->
+    <div class="slides-container">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" data-slide="1">
+            <div class="logo-container">
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#8b5cf6"/>
+                            <stop offset="50%" style="stop-color:#06b6d4"/>
+                            <stop offset="100%" style="stop-color:#f472b6"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="55" fill="none" stroke="url(#logoGrad)" stroke-width="3">
+                        <animate attributeName="stroke-dasharray" values="0 345;345 0" dur="2s" fill="freeze"/>
+                    </circle>
+                    <circle cx="60" cy="60" r="40" fill="none" stroke="url(#logoGrad)" stroke-width="2" opacity="0.5">
+                        <animate attributeName="stroke-dasharray" values="0 251;251 0" dur="2s" begin="0.3s" fill="freeze"/>
+                    </circle>
+                    <circle cx="60" cy="60" r="25" fill="none" stroke="url(#logoGrad)" stroke-width="1" opacity="0.3">
+                        <animate attributeName="stroke-dasharray" values="0 157;157 0" dur="2s" begin="0.6s" fill="freeze"/>
+                    </circle>
+                    <text x="60" y="70" text-anchor="middle" fill="url(#logoGrad)" font-size="36" font-weight="900">∞</text>
+                </svg>
+            </div>
+            <h1 class="animate-in">Compounding Engineering</h1>
+            <p class="subtitle animate-in animate-delay-1">El mindset que cambió todo lo que sabía sobre herramientas de IA</p>
+            <div class="animate-in animate-delay-3" style="margin-top: 2rem; display: flex; align-items: center; gap: 1rem;">
+                <span class="every-logo">
+                    <svg viewBox="0 0 100 100" fill="var(--every-orange)">
+                        <rect x="10" y="10" width="80" height="80" rx="15"/>
+                    </svg>
+                    Every.to
+                </span>
+                <span style="color: #64748b;">×</span>
+                <span style="color: var(--secondary); font-weight: 600;">Claude Code</span>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Revelation -->
+        <div class="slide" data-slide="2">
+            <h2 class="animate-in">El Momento que Cambió Todo</h2>
+            <div class="quote animate-in animate-delay-1">
+                Un desarrollador despertó y Claude <span class="highlight">YA había revisado su código</span> antes de que abriera su laptop
+                <div class="quote-author">— Artículo de Every.to, 2025</div>
+            </div>
+            <div class="code-block animate-in animate-delay-2" style="margin-top: 2rem;">
+                <span class="code-comment">// Claude aprendió de 3 meses de code reviews y aplicó:</span><br><br>
+                <span class="code-string">"Changed variable naming to match pattern from PR #234"</span><br>
+                <span class="code-string">"Removed excessive test coverage per feedback on PR #219"</span><br>
+                <span class="code-string">"Added error handling similar to approved approach in PR #241"</span><br><br>
+                <span class="code-comment">// Con RECIBOS de dónde aprendió cada cosa</span>
+            </div>
+        </div>
+
+        <!-- Slide 3: What is Compounding Engineering -->
+        <div class="slide" data-slide="3">
+            <h2 class="animate-in">¿Qué es Compounding Engineering?</h2>
+            <div class="grid-2 animate-in animate-delay-1" style="margin-top: 2rem;">
+                <div class="card" style="border-color: #ef4444;">
+                    <h3 style="color: #ef4444;">❌ Ingeniería Tradicional</h3>
+                    <p style="text-align: left; font-size: 1.1rem; margin-top: 1rem;">
+                        Cada feature hace la siguiente <strong>más difícil</strong>
+                    </p>
+                    <ul class="feature-list" style="border: none; margin-top: 1rem;">
+                        <li style="border: none; font-size: 1rem; padding: 0.5rem 0 0.5rem 2rem;">Complejidad acumulada</li>
+                        <li style="border: none; font-size: 1rem; padding: 0.5rem 0 0.5rem 2rem;">Conocimiento perdido</li>
+                        <li style="border: none; font-size: 1rem; padding: 0.5rem 0 0.5rem 2rem;">Onboarding de semanas</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-color: var(--success);">
+                    <h3 style="color: var(--success);">✓ Compounding Engineering</h3>
+                    <p style="text-align: left; font-size: 1.1rem; margin-top: 1rem;">
+                        Cada feature hace la siguiente <strong>más fácil</strong>
+                    </p>
+                    <ul class="feature-list" style="border: none; margin-top: 1rem;">
+                        <li style="border: none; font-size: 1rem; padding: 0.5rem 0 0.5rem 2rem;">Conocimiento que compone</li>
+                        <li style="border: none; font-size: 1rem; padding: 0.5rem 0 0.5rem 2rem;">Errores → eventos únicos</li>
+                        <li style="border: none; font-size: 1rem; padding: 0.5rem 0 0.5rem 2rem;">Onboarding automático</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="animate-in animate-delay-2" style="margin-top: 2rem; font-size: 1.5rem;">
+                <span class="gradient-text" style="font-weight: 800;">Interés compuesto para tu trabajo de ingeniería</span>
+            </p>
+        </div>
+
+        <!-- Slide 4: The Cycle -->
+        <div class="slide" data-slide="4">
+            <h2 class="animate-in">El Ciclo de 4 Pasos</h2>
+
+            <div class="grid-4 animate-in animate-delay-1" style="margin-top: 2rem; align-items: stretch;">
+                <div class="step-card plan">
+                    <div class="step-number">1</div>
+                    <div class="step-title" style="color: var(--primary);">PLAN</div>
+                    <div class="step-percent" style="color: var(--primary);">80%</div>
+                    <div class="step-desc">Research, arquitectura, documentación detallada</div>
+                </div>
+                <div class="step-card work">
+                    <div class="step-number">2</div>
+                    <div class="step-title" style="color: var(--secondary);">WORK</div>
+                    <div class="step-percent" style="color: var(--secondary);">20%</div>
+                    <div class="step-desc">Ejecución con Claude siguiendo el plan</div>
+                </div>
+                <div class="step-card assess">
+                    <div class="step-number">3</div>
+                    <div class="step-title" style="color: var(--success);">ASSESS</div>
+                    <div class="step-percent" style="color: var(--success);">12</div>
+                    <div class="step-desc">Subagentes revisando en paralelo</div>
+                </div>
+                <div class="step-card compound">
+                    <div class="step-number">4</div>
+                    <div class="step-title" style="color: var(--accent);">COMPOUND</div>
+                    <div class="step-percent" style="color: var(--accent);">∞</div>
+                    <div class="step-desc">Capturar aprendizajes permanentemente</div>
+                </div>
+            </div>
+
+            <p class="animate-in animate-delay-2" style="margin-top: 2rem; font-size: 1.3rem;">
+                <span class="highlight">80% planeación, 20% ejecución</span> — invertir los ratios tradicionales
+            </p>
+        </div>
+
+        <!-- Slide 5: The Magic - COMPOUND -->
+        <div class="slide" data-slide="5">
+            <h2 class="animate-in">La Magia: El Paso "COMPOUND"</h2>
+
+            <div class="card animate-in animate-delay-1" style="max-width: 900px; text-align: left; padding: 2rem;">
+                <p style="text-align: left; font-size: 1.2rem; line-height: 1.8;">
+                    Cada <span class="highlight">bug</span>, <span class="highlight">test fallido</span>, o <span class="highlight">insight</span> se documenta y usa por agentes futuros:
+                </p>
+                <div class="code-block" style="margin: 1.5rem 0; background: rgba(0,0,0,0.3);">
+                    <span class="code-comment">// Antes de construir, el agente pregunta:</span><br><br>
+                    <span class="code-string">"¿Dónde pertenece esto en el sistema?"</span><br>
+                    <span class="code-string">"¿Debería extender funcionalidad existente o crear nueva?"</span><br>
+                    <span class="code-string">"¿Hemos resuelto problemas similares antes?"</span><br>
+                </div>
+                <p style="text-align: left; font-size: 1.1rem; color: var(--success);">
+                    → Los aprendizajes se propagan automáticamente a todo el equipo
+                </p>
+            </div>
+
+            <div class="animate-in animate-delay-2" style="margin-top: 2rem; display: flex; gap: 2rem; align-items: center;">
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem;">📄</div>
+                    <div style="font-size: 0.9rem; color: var(--secondary);">CLAUDE.md</div>
+                    <div style="font-size: 0.8rem; color: #64748b;">Tu gusto en código</div>
+                </div>
+                <div style="font-size: 2rem; color: var(--primary);">+</div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem;">🏗️</div>
+                    <div style="font-size: 0.9rem; color: var(--secondary);">llms.txt</div>
+                    <div style="font-size: 0.8rem; color: #64748b;">Arquitectura</div>
+                </div>
+                <div style="font-size: 2rem; color: var(--primary);">+</div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem;">⚡</div>
+                    <div style="font-size: 0.9rem; color: var(--secondary);">Comandos</div>
+                    <div style="font-size: 0.8rem; color: #64748b;">Patrones del equipo</div>
+                </div>
+                <div style="font-size: 2rem; color: var(--primary);">=</div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem;">🚀</div>
+                    <div style="font-size: 0.9rem; color: var(--accent);">Compound</div>
+                    <div style="font-size: 0.8rem; color: #64748b;">Crecimiento exponencial</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: 17 Specialized Agents -->
+        <div class="slide" data-slide="6">
+            <h2 class="animate-in">17 Agentes Especializados</h2>
+            <p class="animate-in animate-delay-1" style="margin-bottom: 2rem;">El plugin de Every incluye agentes que trabajan en paralelo</p>
+
+            <div class="grid-4 animate-in animate-delay-2" style="gap: 1rem;">
+                <div class="agent-card">
+                    <div class="agent-icon">🔒</div>
+                    <div class="agent-name">Security Sentinel</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">⚡</div>
+                    <div class="agent-name">Performance Oracle</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">🏗️</div>
+                    <div class="agent-name">Architecture Strategist</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">💎</div>
+                    <div class="agent-name">Rails Reviewer</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">📘</div>
+                    <div class="agent-name">TypeScript Reviewer</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">🐍</div>
+                    <div class="agent-name">Python Reviewer</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">🗄️</div>
+                    <div class="agent-name">Data Guardian</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">🔍</div>
+                    <div class="agent-name">Pattern Specialist</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">✨</div>
+                    <div class="agent-name">Code Simplicity</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">📚</div>
+                    <div class="agent-name">Docs Researcher</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">🐛</div>
+                    <div class="agent-name">Bug Validator</div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-icon">🎨</div>
+                    <div class="agent-name">Design Reviewer</div>
+                </div>
+            </div>
+
+            <p class="animate-in animate-delay-3" style="margin-top: 2rem; font-size: 1.2rem;">
+                <span class="gradient-text" style="font-weight: 700;">12 subagentes</span> revisando cada PR en paralelo
+            </p>
+        </div>
+
+        <!-- Slide 7: Real Results -->
+        <div class="slide" data-slide="7">
+            <h2 class="animate-in">Resultados Medibles</h2>
+            <p class="animate-in animate-delay-1" style="margin-bottom: 1rem;">Después de 3 meses de compound engineering</p>
+
+            <div class="grid-4 animate-in animate-delay-2" style="margin-top: 1rem;">
+                <div class="card stat-card">
+                    <div class="stat-number">5x</div>
+                    <div class="stat-label">Multiplicador de<br>productividad</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-number">1-3</div>
+                    <div class="stat-label">Días para features<br>(antes: semanas)</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Productos en producción<br>con 1 dev cada uno</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Usuarios diarios<br>en productos reales</div>
+                </div>
+            </div>
+
+            <div class="progress-comparison animate-in animate-delay-3" style="margin-top: 2rem;">
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Feature Shipping (Antes)</span>
+                        <span style="color: #ef4444;">+1 semana</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-old" data-width="100%"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>Feature Shipping (Después)</span>
+                        <span style="color: var(--success);">1-3 días</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill progress-new" data-width="20%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: The Frustration Detector -->
+        <div class="slide" data-slide="8">
+            <h2 class="animate-in">Ejemplo: Detector de Frustración</h2>
+
+            <div class="demo-container animate-in animate-delay-1" style="margin-top: 1rem;">
+                <div class="demo-terminal" style="flex: 1.2;">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span style="margin-left: 1rem; color: #94a3b8; font-size: 0.85rem;">Claude Self-Teaching Loop</span>
+                    </div>
+                    <div class="terminal-body" style="font-size: 0.8rem;">
+                        <span class="terminal-prompt">1.</span> <span class="terminal-output">Muestra conversación frustrada de ejemplo</span><br>
+                        <span class="terminal-prompt">2.</span> <span class="terminal-output">Claude escribe test case basado en ejemplo</span><br>
+                        <span class="terminal-prompt">3.</span> <span class="terminal-output">Itera prompt de detección hasta pasar tests</span><br>
+                        <span class="terminal-prompt">4.</span> <span class="terminal-output">Ejecuta tests 10 veces para consistencia</span><br>
+                        <span class="terminal-prompt">5.</span> <span class="terminal-output">Analiza fallos → descubre patrones perdidos</span><br>
+                        <span style="color: var(--accent); margin-left: 1.5rem;">→ "Hmm, not quite" = lenguaje hedged</span><br>
+                        <span class="terminal-prompt">6.</span> <span class="terminal-output">Actualiza prompt con nuevos patrones</span><br>
+                        <span class="terminal-prompt">7.</span> <span style="color: var(--success);">✓ 9/10 success rate → SHIP IT</span>
+                    </div>
+                </div>
+
+                <div style="flex: 0.8;">
+                    <div class="card" style="height: 100%;">
+                        <h3 style="font-size: 1.2rem;">Lo Increíble</h3>
+                        <ul class="feature-list" style="margin-top: 1rem;">
+                            <li style="font-size: 1rem; border: none; padding: 0.8rem 0 0.8rem 2rem;">Claude se enseñó a sí mismo</li>
+                            <li style="font-size: 1rem; border: none; padding: 0.8rem 0 0.8rem 2rem;">Sin intervención humana</li>
+                            <li style="font-size: 1rem; border: none; padding: 0.8rem 0 0.8rem 2rem;">El workflow quedó codificado</li>
+                            <li style="font-size: 1rem; border: none; padding: 0.8rem 0 0.8rem 2rem;">Reusable para futuros detectores</li>
+                        </ul>
+                        <p style="text-align: left; margin-top: 1rem; font-size: 0.95rem; color: var(--accent);">
+                            "La implementación es solo un prompt que sigue mejorando"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Exponential Growth -->
+        <div class="slide" data-slide="9">
+            <h2 class="animate-in">Crecimiento Exponencial</h2>
+
+            <div class="graph-container animate-in animate-delay-1">
+                <svg class="graph-svg" viewBox="0 0 800 400">
+                    <defs>
+                        <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#8b5cf6"/>
+                            <stop offset="100%" style="stop-color:#06b6d4"/>
+                        </linearGradient>
+                        <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.3"/>
+                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Grid -->
+                    <g stroke="rgba(255,255,255,0.1)" stroke-width="1">
+                        <line x1="80" y1="50" x2="80" y2="350"/>
+                        <line x1="80" y1="350" x2="750" y2="350"/>
+                        <line x1="80" y1="275" x2="750" y2="275" stroke-dasharray="5,5"/>
+                        <line x1="80" y1="200" x2="750" y2="200" stroke-dasharray="5,5"/>
+                        <line x1="80" y1="125" x2="750" y2="125" stroke-dasharray="5,5"/>
+                    </g>
+
+                    <!-- Labels -->
+                    <text x="40" y="355" fill="#94a3b8" font-size="12">0</text>
+                    <text x="40" y="205" fill="#94a3b8" font-size="12">50</text>
+                    <text x="40" y="55" fill="#94a3b8" font-size="12">100</text>
+
+                    <text x="80" y="380" fill="#94a3b8" font-size="11">Semana 1</text>
+                    <text x="280" y="380" fill="#94a3b8" font-size="11">Mes 1</text>
+                    <text x="500" y="380" fill="#94a3b8" font-size="11">Mes 2</text>
+                    <text x="700" y="380" fill="#94a3b8" font-size="11">Mes 3</text>
+
+                    <!-- Linear (Traditional) -->
+                    <path d="M 80 320 L 750 250" stroke="#ef4444" stroke-width="3" fill="none" stroke-dasharray="10,5"/>
+                    <text x="760" y="250" fill="#ef4444" font-size="11">Tradicional</text>
+
+                    <!-- Exponential (Compounding) -->
+                    <path id="expCurve" d="M 80 320 Q 150 310 220 280 T 400 150 T 600 70 T 750 50" stroke="url(#lineGrad)" stroke-width="4" fill="none">
+                        <animate attributeName="stroke-dasharray" values="0 1000;1000 0" dur="2s" fill="freeze"/>
+                    </path>
+                    <path d="M 80 320 Q 150 310 220 280 T 400 150 T 600 70 T 750 50 L 750 350 L 80 350 Z" fill="url(#areaGrad)" opacity="0">
+                        <animate attributeName="opacity" values="0;1" dur="1s" begin="1.5s" fill="freeze"/>
+                    </path>
+                    <text x="760" y="55" fill="var(--secondary)" font-size="11">Compounding</text>
+
+                    <!-- Y Axis Label -->
+                    <text x="25" y="200" fill="#94a3b8" font-size="12" transform="rotate(-90, 25, 200)">Productividad</text>
+                </svg>
+            </div>
+
+            <p class="animate-in animate-delay-2" style="font-size: 1.3rem;">
+                <span class="gradient-text">Cada mejora habilita la siguiente</span> — el conocimiento compone
+            </p>
+        </div>
+
+        <!-- Slide 10: The Paradigm Shift -->
+        <div class="slide" data-slide="10">
+            <h2 class="animate-in">El Cambio de Paradigma</h2>
+
+            <div class="grid-2 animate-in animate-delay-1" style="margin-top: 2rem; max-width: 800px;">
+                <div style="text-align: center;">
+                    <svg width="180" height="180" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="80" fill="none" stroke="#ef4444" stroke-width="3" opacity="0.3"/>
+                        <text x="100" y="90" text-anchor="middle" fill="#ef4444" font-size="50">⌨️</text>
+                        <text x="100" y="130" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="600">ESCRIBIR</text>
+                        <text x="100" y="150" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="600">CÓDIGO</text>
+                    </svg>
+                    <p style="color: #ef4444; margin-top: 1rem; font-size: 1.1rem;">Tu trabajo <strong>ANTES</strong></p>
+                </div>
+
+                <div style="text-align: center;">
+                    <svg width="180" height="180" viewBox="0 0 200 200">
+                        <defs>
+                            <linearGradient id="shiftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#8b5cf6"/>
+                                <stop offset="100%" style="stop-color:#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="100" cy="100" r="80" fill="none" stroke="url(#shiftGrad)" stroke-width="3"/>
+                        <text x="100" y="90" text-anchor="middle" fill="url(#shiftGrad)" font-size="50">🏗️</text>
+                        <text x="100" y="130" text-anchor="middle" fill="var(--secondary)" font-size="14" font-weight="600">DISEÑAR</text>
+                        <text x="100" y="150" text-anchor="middle" fill="var(--secondary)" font-size="14" font-weight="600">SISTEMAS</text>
+                    </svg>
+                    <p style="color: var(--secondary); margin-top: 1rem; font-size: 1.1rem;">Tu trabajo <strong>AHORA</strong></p>
+                </div>
+            </div>
+
+            <div class="quote animate-in animate-delay-2" style="margin-top: 2rem;">
+                Tu trabajo ya no es escribir código.<br>
+                <span class="gradient-text" style="font-weight: 800;">Es diseñar los sistemas que diseñan los sistemas.</span>
+                <div class="quote-author">— Kieran Klaassen, Every</div>
+            </div>
+        </div>
+
+        <!-- Slide 11: What Gets Eliminated -->
+        <div class="slide" data-slide="11">
+            <h2 class="animate-in">Lo Que Se Elimina</h2>
+
+            <div class="grid-3 animate-in animate-delay-1" style="margin-top: 2rem; gap: 1.5rem;">
+                <div class="card" style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem; text-decoration: line-through; opacity: 0.5;">📝</div>
+                    <h3 style="font-size: 1.2rem; color: #ef4444;">Testing Manual</h3>
+                    <p style="font-size: 0.95rem; text-align: center; margin-top: 0.5rem;">Agentes ejecutan y validan automáticamente</p>
+                </div>
+                <div class="card" style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem; text-decoration: line-through; opacity: 0.5;">📚</div>
+                    <h3 style="font-size: 1.2rem; color: #ef4444;">Documentación Manual</h3>
+                    <p style="font-size: 0.95rem; text-align: center; margin-top: 0.5rem;">Se genera de las discusiones de diseño</p>
+                </div>
+                <div class="card" style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem; text-decoration: line-through; opacity: 0.5;">👥</div>
+                    <h3 style="font-size: 1.2rem; color: #ef4444;">Onboarding de Semanas</h3>
+                    <p style="font-size: 0.95rem; text-align: center; margin-top: 0.5rem;">Nuevos devs heredan conocimiento automáticamente</p>
+                </div>
+            </div>
+
+            <div class="code-block animate-in animate-delay-2" style="margin-top: 2rem; max-width: 700px; text-align: center;">
+                <span class="code-comment"># Un equipo bromea que code reviews son</span><br>
+                <span class="code-string">"causal de despido"</span><br>
+                <span class="code-comment"># porque significa que estás en el camino de la IA</span>
+            </div>
+        </div>
+
+        <!-- Slide 12: The Plugin -->
+        <div class="slide" data-slide="12">
+            <h2 class="animate-in">El Plugin Open Source</h2>
+
+            <div class="card animate-in animate-delay-1" style="max-width: 900px; padding: 2.5rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <svg width="40" height="40" viewBox="0 0 100 100" fill="var(--every-orange)">
+                        <rect x="10" y="10" width="80" height="80" rx="15"/>
+                    </svg>
+                    <h3 style="font-size: 1.5rem; margin: 0;">compound-engineering-plugin</h3>
+                </div>
+
+                <div class="code-block" style="background: rgba(0,0,0,0.4); margin: 1.5rem 0;">
+                    <span class="code-comment"># Instalación en un comando</span><br><br>
+                    <span class="code-function">npx</span> <span class="code-variable">claude-plugins</span> <span class="code-string">install @EveryInc/every-marketplace/compound-engineering</span>
+                </div>
+
+                <div class="grid-3" style="gap: 1rem; margin-top: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem;">📋</div>
+                        <div style="font-size: 0.9rem; color: var(--secondary);">/plan</div>
+                        <div style="font-size: 0.8rem; color: #64748b;">GitHub issues estructurados</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem;">⚙️</div>
+                        <div style="font-size: 0.9rem; color: var(--secondary);">/work</div>
+                        <div style="font-size: 0.8rem; color: #64748b;">Ejecución con worktrees</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem;">🔍</div>
+                        <div style="font-size: 0.9rem; color: var(--secondary);">/review</div>
+                        <div style="font-size: 0.8rem; color: #64748b;">12 agentes en paralelo</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="animate-in animate-delay-2" style="margin-top: 1.5rem; font-size: 1rem;">
+                <span style="color: #64748b;">github.com/</span><span class="gradient-text" style="font-weight: 700;">EveryInc/compound-engineering-plugin</span>
+            </p>
+        </div>
+
+        <!-- Slide 13: Demo Time -->
+        <div class="slide" data-slide="13">
+            <h2 class="animate-in">🚀 Demo: Task Manager API</h2>
+            <p class="subtitle animate-in animate-delay-1" style="font-size: 1.2rem;">Construido con el mindset de Compounding Engineering</p>
+
+            <div class="demo-container animate-in animate-delay-2">
+                <div class="demo-terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span style="margin-left: 1rem; color: #94a3b8; font-size: 0.85rem;">Terminal</span>
+                    </div>
+                    <div class="terminal-body">
+                        <span class="terminal-prompt">$</span> <span class="terminal-command">pip install -r requirements.txt</span><br>
+                        <span class="terminal-output">FastAPI, Uvicorn, Pydantic ✓</span><br><br>
+                        <span class="terminal-prompt">$</span> <span class="terminal-command">uvicorn main:app --reload</span><br>
+                        <span class="terminal-output">INFO: Uvicorn running on</span><br>
+                        <span style="color: var(--secondary); margin-left: 1rem;">http://127.0.0.1:8000</span><br><br>
+                        <span class="terminal-prompt">$</span> <span style="color: var(--success);">✓ Server ready!</span>
+                    </div>
+                </div>
+
+                <div style="flex: 1;">
+                    <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">API Endpoints</h3>
+                    <div class="endpoint-card">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/tasks</span>
+                        <span class="endpoint-desc">Listar tareas</span>
+                    </div>
+                    <div class="endpoint-card">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/tasks</span>
+                        <span class="endpoint-desc">Crear tarea</span>
+                    </div>
+                    <div class="endpoint-card">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/tasks/{id}</span>
+                        <span class="endpoint-desc">Obtener tarea</span>
+                    </div>
+                    <div class="endpoint-card">
+                        <span class="method delete">DELETE</span>
+                        <span class="endpoint-path">/tasks/{id}</span>
+                        <span class="endpoint-desc">Eliminar tarea</span>
+                    </div>
+
+                    <p style="margin-top: 1rem; font-size: 0.9rem; text-align: left; color: var(--secondary);">
+                        📚 Docs: localhost:8000/docs
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: How to Run Demo -->
+        <div class="slide" data-slide="14">
+            <h2 class="animate-in">Cómo Correr la Demo</h2>
+
+            <div class="code-block animate-in animate-delay-1" style="max-width: 700px; margin-top: 2rem;">
+                <span class="code-comment"># 1. Clonar o navegar al proyecto</span><br>
+                <span class="code-function">cd</span> <span class="code-string">compound-test</span><br><br>
+
+                <span class="code-comment"># 2. Crear entorno virtual (opcional pero recomendado)</span><br>
+                <span class="code-function">python</span> <span class="code-variable">-m venv venv</span><br>
+                <span class="code-function">source</span> <span class="code-string">venv/bin/activate</span><br><br>
+
+                <span class="code-comment"># 3. Instalar dependencias</span><br>
+                <span class="code-function">pip</span> <span class="code-variable">install -r requirements.txt</span><br><br>
+
+                <span class="code-comment"># 4. Levantar el servidor</span><br>
+                <span class="code-function">uvicorn</span> <span class="code-variable">main:app</span> <span class="code-keyword">--reload</span><br><br>
+
+                <span class="code-comment"># 5. Abrir en el navegador</span><br>
+                <span class="code-string">http://localhost:8000/docs</span> <span class="code-comment">← Swagger UI</span>
+            </div>
+
+            <div class="grid-3 animate-in animate-delay-2" style="margin-top: 2rem; max-width: 900px; gap: 1rem;">
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2.5rem;">🐍</div>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">Python 3.11+</div>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2.5rem;">⚡</div>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">FastAPI + Uvicorn</div>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2.5rem;">🗄️</div>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">SQLite (auto-creado)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Call to Action -->
+        <div class="slide" data-slide="15">
+            <h2 class="animate-in">¿Listo para Componer?</h2>
+
+            <div class="quote animate-in animate-delay-1" style="margin-top: 1rem;">
+                La IA no es solo una herramienta.<br>
+                <span class="gradient-text" style="font-weight: 800;">Es un compañero que realmente aprende y mejora.</span>
+            </div>
+
+            <div class="grid-3 animate-in animate-delay-2" style="margin-top: 2rem; max-width: 900px; gap: 1.5rem;">
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📖</div>
+                    <div style="font-size: 0.9rem; color: var(--secondary);">every.to/chain-of-thought</div>
+                    <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.3rem;">Artículo completo</div>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔌</div>
+                    <div style="font-size: 0.9rem; color: var(--secondary);">github.com/EveryInc</div>
+                    <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.3rem;">Plugin open source</div>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                    <div style="font-size: 0.9rem; color: var(--secondary);">@kieranklaassen</div>
+                    <div style="font-size: 0.8rem; color: #64748b; margin-top: 0.3rem;">Creator del concepto</div>
+                </div>
+            </div>
+
+            <div class="animate-in animate-delay-3" style="margin-top: 3rem;">
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                    <defs>
+                        <linearGradient id="finalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#8b5cf6"/>
+                            <stop offset="50%" style="stop-color:#06b6d4"/>
+                            <stop offset="100%" style="stop-color:#f472b6"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="55" fill="none" stroke="url(#finalGrad)" stroke-width="2" opacity="0.5">
+                        <animate attributeName="r" values="55;58;55" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <text x="60" y="75" text-anchor="middle" fill="url(#finalGrad)" font-size="50" font-weight="900">∞</text>
+                </svg>
+            </div>
+
+            <p class="animate-in animate-delay-4" style="margin-top: 1rem; font-size: 1.5rem; color: var(--light);">
+                <strong>El futuro es compuesto</strong>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <button class="nav-btn" onclick="prevSlide()">←</button>
+        <div id="nav-dots"></div>
+        <button class="nav-btn" onclick="nextSlide()">→</button>
+    </div>
+
+    <script>
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            const colors = ['#8b5cf6', '#06b6d4', '#f472b6', '#10b981'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particlesContainer.appendChild(particle);
+        }
+
+        // Slides logic
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        // Create nav dots
+        const navDots = document.getElementById('nav-dots');
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            navDots.appendChild(dot);
+        }
+
+        document.getElementById('total').textContent = String(totalSlides).padStart(2, '0');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                    // Trigger progress bar animations if on slide 7
+                    if (index === 6) {
+                        setTimeout(() => {
+                            document.querySelectorAll('.progress-fill').forEach(fill => {
+                                fill.style.width = fill.dataset.width;
+                            });
+                        }, 500);
+                    }
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            // Update nav dots
+            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+
+            // Update counter
+            document.getElementById('current').textContent = String(currentSlide + 1).padStart(2, '0');
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlide();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                goToSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                goToSlide(totalSlides - 1);
+            } else if (e.key === 'f' || e.key === 'F') {
+                // Toggle fullscreen
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+            }
+        }
+
+        // Initialize
+        updateSlide();
+    </script>
+</body>
+</html>
